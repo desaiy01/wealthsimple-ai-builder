@@ -1,0 +1,8 @@
+# Core AI/ML
+google-genai>=1.0.0
+
+# UI
+streamlit>=1.30.0
+
+# Utilities
+python-dotenv>=1.0.0

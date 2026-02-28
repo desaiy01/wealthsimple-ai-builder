@@ -1,0 +1,207 @@
+{
+  "test_cases": [
+    {
+      "case_id": "APP-2026-12340",
+      "applicant": {
+        "name": "Alice Brown",
+        "dob": "1990-05-20",
+        "address": "999 Queen St, Toronto, ON M6J 1A1"
+      },
+      "ai_workflow_stage": "decision_classification",
+      "disposition": "AUTO_APPROVE",
+      "risk_score": 15,
+      "primary_trigger": "ALL_CHECKS_PASS",
+      "context": "Excellent documentation. All checks passed. Low risk applicant. No red flags.",
+      "automated_checks": {
+        "name_match": "PASS",
+        "address_verified": "PASS",
+        "document_authentic": "PASS",
+        "face_match_score": 94,
+        "face_match_status": "PASS",
+        "id_expiry_check": "PASS",
+        "credit_file_match": "PASS",
+        "document_alteration_check": "CLEAR"
+      },
+      "risk_assessment": {
+        "facial_recognition_score": 0,
+        "document_expiry_score": 0,
+        "consistency_score": 0,
+        "authenticity_score": 0,
+        "total_risk_score": 15
+      },
+      "expected_policies": [],
+      "human_action_required": false,
+      "reason": "All automated checks passed with high confidence. System recommends immediate approval."
+    },
+    {
+      "case_id": "APP-2026-12345",
+      "applicant": {
+        "name": "John Smith",
+        "dob": "1985-03-15",
+        "address": "123 Main Street, Toronto, ON M5V 2T6"
+      },
+      "ai_workflow_stage": "decision_classification",
+      "disposition": "REQUEST_MORE_INFO",
+      "risk_score": 52,
+      "primary_trigger": "PHOTO_QUALITY_BORDERLINE",
+      "context": "Valid government ID but selfie photo has poor lighting. Facial match score 42% is below 60% threshold but not extreme. Could improve with resubmission.",
+      "automated_checks": {
+        "name_match": "PASS",
+        "address_verified": "PASS",
+        "document_authentic": "PASS",
+        "face_match_score": 42,
+        "id_valid": "PASS"
+      },
+      "risk_assessment": {
+        "facial_recognition_score": 35,
+        "document_expiry_score": 0,
+        "consistency_score": 0,
+        "authenticity_score": 0,
+        "total_risk_score": 52
+      },
+      "expected_policies": ["RISK-SCORE-001", "KYC-REMOTE-001"],
+      "human_action_required": false,
+      "ai_recommendation": "Request resubmission with better photo (improved lighting, centered face)"
+    },
+    {
+      "case_id": "APP-2026-12346",
+      "applicant": {
+        "name": "Sarah Chen",
+        "dob": "1992-07-22",
+        "address": "456 Oak Ave, Vancouver, BC V6B 2K9"
+      },
+      "ai_workflow_stage": "decision_classification",
+      "disposition": "ESCALATE_TO_HUMAN",
+      "risk_score": 78,
+      "primary_trigger": "EXPIRED_DOCUMENT",
+      "context": "Government ID expired 3 months ago. Facial match excellent (89%) but document validity is mandatory per FINTRAC. Requires human judgment on whether to accept resubmission.",
+      "automated_checks": {
+        "name_match": "PASS",
+        "address_verified": "PASS",
+        "face_match_score": 89,
+        "id_valid": "FAIL",
+        "id_expiry": "EXPIRED"
+      },
+      "risk_assessment": {
+        "facial_recognition_score": 0,
+        "document_expiry_score": 50,
+        "consistency_score": 0,
+        "authenticity_score": 0,
+        "total_risk_score": 78
+      },
+      "expected_policies": ["RISK-SCORE-002", "KYC-GOV-001"],
+      "human_action_required": true,
+      "ai_recommendation": "ESCALATE - Document validity is non-negotiable per regulations. Recommend requesting fresh ID submission. High quality facial match suggests low fraud risk."
+    },
+    {
+      "case_id": "APP-2026-12347",
+      "applicant": {
+        "name": "Michael Johnson",
+        "dob": "1988-11-05",
+        "address": "789 Pine Rd, Calgary, AB T2P 1J9"
+      },
+      "ai_workflow_stage": "decision_classification",
+      "disposition": "ESCALATE_TO_HUMAN",
+      "risk_score": 68,
+      "primary_trigger": "CREDIT_FILE_INSUFFICIENT",
+      "context": "Attempted automatic verification via credit file. File exists but only for 18 months (requires minimum 3 years). No photo ID submitted yet.",
+      "automated_checks": {
+        "name_match": "PASS",
+        "address_verified": "PASS",
+        "credit_file_age": "18 months",
+        "credit_file_status": "FAIL - Insufficient history"
+      },
+      "risk_assessment": {
+        "credit_history_score": 35,
+        "document_verification_score": 33,
+        "total_risk_score": 68
+      },
+      "expected_policies": ["KYC-CREDIT-001"],
+      "human_action_required": true,
+      "ai_recommendation": "ESCALATE - Insufficient credit history requires human judgment. Request photo ID + selfie verification to proceed."
+    },
+    {
+      "case_id": "APP-2026-12348",
+      "applicant": {
+        "name": "Emily Rodriguez",
+        "dob": "1995-01-18",
+        "address": "321 Elm St, Montreal, QC H3B 2Y5"
+      },
+      "ai_workflow_stage": "decision_classification",
+      "disposition": "ESCALATE_TO_HUMAN",
+      "risk_score": 82,
+      "primary_trigger": "DOCUMENT_ALTERED",
+      "context": "Quebec health card submitted (acceptable for WS) but has sticker on back and significant glare obscuring details. Possible tampering flagged. Facial match is strong but document authenticity concerns override approval.",
+      "automated_checks": {
+        "name_match": "PASS",
+        "address_verified": "PASS",
+        "document_authentic": "FAIL - Possible alteration detected",
+        "face_match_score": 78,
+        "face_match_status": "PASS"
+      },
+      "risk_assessment": {
+        "document_authenticity_score": 50,
+        "document_quality_score": 32,
+        "total_risk_score": 82
+      },
+      "expected_policies": ["WS-ID-002", "KYC-GOV-001"],
+      "human_action_required": true,
+      "ai_recommendation": "ESCALATE - Document authenticity concern detected. Human judgment required. Recommend requesting resubmission with clear, unobstructed government ID."
+    },
+    {
+      "case_id": "APP-2026-12349",
+      "applicant": {
+        "name": "Raj Patel",
+        "dob": "1990-09-30",
+        "address": "555 Maple Dr, Mississauga, ON L5B 3Y4"
+      },
+      "ai_workflow_stage": "decision_classification",
+      "disposition": "REQUEST_MORE_INFO",
+      "risk_score": 45,
+      "primary_trigger": "INCOMPLETE_ALTERNATIVE_DOCS",
+      "context": "Applicant submitted foreign passport (Group A acceptable) but failed to submit required Group B document (bank statement, utility bill, etc.). Alternative document flow incomplete. Simple fix - just needs secondary document.",
+      "automated_checks": {
+        "name_match": "PASS",
+        "address_verified": "PENDING",
+        "alternative_docs_complete": "FAIL",
+        "group_a_document": "PASS"
+      },
+      "risk_assessment": {
+        "documentation_completeness_score": 45,
+        "foreign_document_score": 0,
+        "total_risk_score": 45
+      },
+      "expected_policies": ["WS-ALT-DOC-001"],
+      "human_action_required": false,
+      "ai_recommendation": "REQUEST_MORE_INFO - Group A document valid, but Group B required. Request bank statement or utility bill (dated within 6 months) to complete verification."
+    },
+    {
+      "case_id": "APP-2026-12350",
+      "applicant": {
+        "name": "Lisa Thompson",
+        "dob": "1987-04-12",
+        "address": "777 Cedar Ln, Ottawa, ON K1A 0A9"
+      },
+      "ai_workflow_stage": "decision_classification",
+      "disposition": "ESCALATE_TO_HUMAN",
+      "risk_score": 71,
+      "primary_trigger": "CRYPTO_WITHDRAWAL_HIGH_RISK",
+      "context": "User verified initially using alternative documents only. Now attempting crypto withdrawal which requires government photo ID per policy. Current verification method insufficient for high-risk transaction type. Requires human judgment on escalation path.",
+      "automated_checks": {
+        "name_match": "PASS",
+        "address_verified": "PASS",
+        "document_type_check": "FAIL - Alternative docs not allowed for crypto",
+        "transaction_risk_level": "HIGH",
+        "current_verification": "ALTERNATIVE DOCS ONLY"
+      },
+      "risk_assessment": {
+        "transaction_type_risk": 40,
+        "verification_mismatch_score": 31,
+        "total_risk_score": 71
+      },
+      "expected_policies": ["WS-CRYPTO-001"],
+      "human_action_required": true,
+      "ai_recommendation": "ESCALATE - Crypto withdrawal requires higher verification standard than alternative documents provide. Human decision needed: either require government photo ID re-verification OR defer crypto withdrawal pending full verification."
+    }
+  ]
+}

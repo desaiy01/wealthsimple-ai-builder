@@ -1,0 +1,136 @@
+{
+  "policies": [
+    {
+      "id": "RISK-SCORE-001",
+      "category": "Risk Assessment - Facial Recognition",
+      "rule": "Facial recognition confidence score directly impacts risk. < 60% adds 35 points (FAIL threshold). 60-80% adds 15 points (BORDERLINE). > 80% adds 0 points (PASS).",
+      "regulation": "Internal risk heuristic based on FINTRAC remote verification guidance (Section 2.1)",
+      "applies_to": "All remote selfie verifications",
+      "risk_level": "scoring",
+      "disposition_impact": "score < 40 → auto-approve | 40-65 → request-info | > 65 → escalate"
+    },
+    {
+      "id": "RISK-SCORE-002",
+      "category": "Risk Assessment - Document Expiry",
+      "rule": "If ID expires within 6 months, add 10 points. If expired, add 50 points and flag for mandatory escalation.",
+      "regulation": "FINTRAC requirement: documents must be 'current' and 'valid'",
+      "applies_to": "All identity verifications",
+      "risk_level": "scoring",
+      "disposition_impact": "Expired documents must escalate; cannot auto-approve"
+    },
+    {
+      "id": "RISK-SCORE-003",
+      "category": "Risk Assessment - Information Consistency",
+      "rule": "Minor discrepancies (name typo, address variation) add 5 points. Major discrepancies (DOB mismatch, name doesn't match) add 40 points and require escalation.",
+      "regulation": "FINTRAC Section 2.2-2.3: Information must match; slight typos acceptable; DOB mismatches are not",
+      "applies_to": "Credit file and dual-process verification",
+      "risk_level": "scoring",
+      "disposition_impact": "DOB mismatch → mandatory escalate"
+    },
+    {
+      "id": "RISK-SCORE-004",
+      "category": "Risk Assessment - Document Authenticity",
+      "rule": "If document shows signs of alteration (stickers, glare obscuring content, edits), add 40 points. Suspected forgery adds 60 points.",
+      "regulation": "FINTRAC Section 2.1: ID must be 'authentic' and 'valid' (unaltered)",
+      "applies_to": "All document submissions",
+      "risk_level": "scoring",
+      "disposition_impact": "Suspected forgery → mandatory escalate + flag for fraud investigation"
+    },
+    {
+      "id": "KYC-GOV-001",
+      "category": "Government ID Verification",
+      "rule": "Government-issued photo ID must be authentic, valid, and current, and issued by a federal, provincial, or territorial authority. Municipal IDs are not acceptable.",
+      "regulation": "FINTRAC Guide 11, Section 2.1 - Government-issued photo identification method",
+      "applies_to": "All identity verifications using government ID",
+      "risk_level": "high"
+    },
+    {
+      "id": "KYC-GOV-002",
+      "category": "Government ID Requirements",
+      "rule": "Photo ID must include full legal name, photograph, and unique identifying number. Name and photo must match the applicant's appearance and information.",
+      "regulation": "FINTRAC Guide 11, Section 2.1",
+      "applies_to": "Government ID verification",
+      "risk_level": "high"
+    },
+    {
+      "id": "KYC-REMOTE-001",
+      "category": "Remote Identity Verification",
+      "rule": "If applicant is not physically present, ID must be authenticated using technology capable of determining document authenticity. A video call alone is insufficient. Selfie comparison to ID photo is required.",
+      "regulation": "FINTRAC Guide 11, Section 2.1 - Using government-issued photo ID method if person is not physically present",
+      "applies_to": "Remote/online account opening",
+      "risk_level": "high"
+    },
+    {
+      "id": "KYC-CREDIT-001",
+      "category": "Credit File Verification",
+      "rule": "Credit file verification is only valid if the file has existed for at least 3 years and contains information from more than one source. File must match applicant's name, address, and date of birth.",
+      "regulation": "FINTRAC Guide 11, Section 2.2 - Credit file method",
+      "applies_to": "Automated identity verification via credit bureau",
+      "risk_level": "medium"
+    },
+    {
+      "id": "KYC-CREDIT-002",
+      "category": "Credit File Mismatch",
+      "rule": "If information in credit file does not match information provided by applicant (particularly date of birth), the credit file cannot be used for verification. Must use alternative method.",
+      "regulation": "FINTRAC Guide 11, Section 2.2",
+      "applies_to": "Credit file verification failures",
+      "risk_level": "medium"
+    },
+    {
+      "id": "KYC-DUAL-001",
+      "category": "Dual-Process Method",
+      "rule": "Dual-process method requires two independent reliable sources. Sources cannot be the same entity. Social media is not an acceptable source.",
+      "regulation": "FINTRAC Guide 11, Section 2.3 - Dual-process method",
+      "applies_to": "Alternative document verification",
+      "risk_level": "medium"
+    },
+    {
+      "id": "KYC-RECORD-001",
+      "category": "Record Keeping",
+      "rule": "Record keeping must include: person's name, date verified, document type, document number, jurisdiction of issue, and expiry date if applicable.",
+      "regulation": "FINTRAC Guide 11, Annex 1 - Record keeping requirements",
+      "applies_to": "All verification methods",
+      "risk_level": "compliance"
+    },
+    {
+      "id": "WS-ID-001",
+      "category": "Wealthsimple Acceptable IDs",
+      "rule": "Acceptable ID types: Canadian driver's license, passport, PR card, Secure Certificate of Indian Status, BC/Quebec health card only, provincial photo ID card. Foreign passports and US driver's licenses accepted as alternative Group A documents.",
+      "regulation": "Wealthsimple Identity Verification Requirements",
+      "applies_to": "Wealthsimple account opening",
+      "risk_level": "medium"
+    },
+    {
+      "id": "WS-ID-002",
+      "category": "Wealthsimple ID Quality Standards",
+      "rule": "ID must not be expired, must match legal name on profile exactly, cannot be altered (including stickers), must be clearly legible with no glare, and all four corners must be visible in photo.",
+      "regulation": "Wealthsimple Identity Verification Requirements",
+      "applies_to": "Photo ID submission",
+      "risk_level": "medium"
+    },
+    {
+      "id": "WS-ALT-DOC-001",
+      "category": "Alternative Document Verification",
+      "rule": "If no acceptable Canadian government ID, verify using two alternative documents: one from Group A (foreign passport, US driver's license) and one from Group B (bank statement, CRA docs, utility bill dated within 6 months).",
+      "regulation": "Wealthsimple Identity Verification Requirements - Alternative Documents",
+      "applies_to": "Users without standard Canadian ID",
+      "risk_level": "medium"
+    },
+    {
+      "id": "WS-CRYPTO-001",
+      "category": "High-Risk Transaction Requirements",
+      "rule": "For high-risk transactions (e.g., crypto withdrawals), selfie + government photo ID is mandatory. Alternative document verification is not acceptable.",
+      "regulation": "Wealthsimple Identity Verification Requirements - Crypto specific",
+      "applies_to": "Cryptocurrency transactions",
+      "risk_level": "high"
+    },
+    {
+      "id": "KYC-FACE-001",
+      "category": "Facial Recognition Threshold",
+      "rule": "If facial recognition confidence score is below 60%, application must be rejected or flagged for enhanced manual review. Score between 60-80% requires secondary verification.",
+      "regulation": "Industry best practice based on FINTRAC remote verification guidance",
+      "applies_to": "Remote selfie verification",
+      "risk_level": "high"
+    }
+  ]
+}
